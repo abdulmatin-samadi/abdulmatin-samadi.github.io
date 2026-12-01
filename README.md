@@ -1,0 +1,74 @@
+# Abdulmatin Samadi — Portfolio
+
+Personal developer portfolio. Pure HTML, CSS and JavaScript — no frameworks, no build step.
+
+## Run locally
+
+Open `index.html` in a browser, or serve the folder:
+
+```bash
+python3 -m http.server 8000
+# → http://localhost:8000
+```
+
+## Structure
+
+```
+index.html        # all content + SEO meta + JSON-LD + SVG icon sprite
+css/style.css     # design tokens (dark/light), components, responsive rules
+js/main.js        # typing, particles, reveal, tilt, filters, timeline, form, theme
+assets/favicon.svg
+robots.txt, sitemap.xml
+```
+
+## Contact details
+
+| What | Value | Where in `index.html` |
+|------|-------|-----------------------|
+| Email | `abdulmatin.samadi888@gmail.com` | contact section, `data-email` on the form, footer |
+| Telegram | `t.me/Abdulmatin_Samadi` | hero, mobile menu, contact, footer, JSON-LD |
+
+## Customize before publishing
+
+Search `index.html` for these and check them:
+
+| What | Where |
+|------|-------|
+| LinkedIn `linkedin.com/in/abdulmatin-samadi` (guessed — not confirmed yet) | hero, mobile menu, footer, JSON-LD |
+| Skill percentages | `data-level` and `aria-valuenow` attributes in `#skills` |
+| Domain `abdulmatin-samadi.github.io` | `<link rel="canonical">`, Open Graph, `robots.txt`, `sitemap.xml` |
+
+### Projects & screenshots
+
+Each project in `#projects` has a gallery of 5 screenshots in `assets/projects/<name>/`:
+`1.jpg … 5.jpg` (1280×800, shown large / full-screen) and `1-thumb.jpg … 5-thumb.jpg` (480×300 thumbnails).
+To replace a screenshot, overwrite both files with the same name. Captions live in each thumbnail's `data-caption`.
+
+| Project | Link on the page |
+|---------|------------------|
+| DreamZone | https://dreamzonelc.uz (repository is private) |
+| Hisobchi AI | — (repository is private) |
+| DreamZone Mock | https://mock.77-216-159-161.sslip.io/ · https://github.com/abdulmatin-samadi/Mock |
+| SQB Website | https://sqb-website.onrender.com (repository is private) |
+| Online Education | https://github.com/abdulmatin-samadi/Eduhub |
+
+Private repositories show a "Private repository" badge instead of a GitHub button, because visitors would get a 404.
+If you make a repository public, replace its `<span class="private-chip">…</span>` with a GitHub button like the Mock one.
+
+### Contact form
+
+The form opens the visitor's email app with the message pre-filled (`mailto:`), so it works without a backend. To receive messages directly, create a free form on [Formspree](https://formspree.io), set the form's `action` to your endpoint, and remove the `submit` handler in `initContactForm()`.
+
+### Profile photo
+
+The photo is `assets/profile.jpg` (square, 640×640). It appears in the hero, the About card and social previews (`og:image`). Replace the file to change it everywhere.
+
+## Deploy (GitHub Pages)
+
+1. Create a repository named `abdulmatin-samadi.github.io`.
+2. Push these files to the `main` branch.
+3. The site goes live at `https://abdulmatin-samadi.github.io/`.
+
+---
+
+Designed & Built by Abdulmatin Samadi · © 2026 All Rights Reserved.
