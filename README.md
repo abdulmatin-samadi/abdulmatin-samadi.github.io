@@ -36,7 +36,7 @@ Search `index.html` for these and check them:
 |------|-------|
 | LinkedIn `linkedin.com/in/abdulmatin-samadi` (guessed — not confirmed yet) | hero, mobile menu, footer, JSON-LD |
 | Skill percentages | `data-level` and `aria-valuenow` attributes in `#skills` |
-| Domain `abdulmatin-samadi.github.io` | `<link rel="canonical">`, Open Graph, `robots.txt`, `sitemap.xml` |
+| Domain `abdulmatin-samadi-portfolio.vercel.app` | `<link rel="canonical">`, Open Graph, JSON-LD, `robots.txt`, `sitemap.xml` |
 
 ### Projects & screenshots
 
@@ -63,11 +63,15 @@ The form opens the visitor's email app with the message pre-filled (`mailto:`), 
 
 The photo is `assets/profile.jpg` (square, 640×640). It appears in the hero, the About card and social previews (`og:image`). Replace the file to change it everywhere.
 
-## Deploy (GitHub Pages)
+## Live site & deploy
 
-1. Create a repository named `abdulmatin-samadi.github.io`.
-2. Push these files to the `main` branch.
-3. The site goes live at `https://abdulmatin-samadi.github.io/`.
+| | Address | Hosting |
+|---|---|---|
+| Main | https://abdulmatin-samadi-portfolio.vercel.app | Vercel project `abdulmatin-samadi-portfolio`, connected to this repository |
+| Mirror | https://abdulmatin-samadi.github.io | GitHub Pages, `main` branch, root folder |
+
+Push to `main` and both update automatically within a minute or two. Both are free.
+The old Vercel address `abdulmatin-samadigithubio.vercel.app` redirects to the main one.
 
 ---
 
