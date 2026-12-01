@@ -42,18 +42,19 @@ Search `index.html` for these and check them:
 
 Each project in `#projects` has a gallery of 5 screenshots in `assets/projects/<name>/`:
 `1.jpg … 5.jpg` (1280×800, shown large / full-screen) and `1-thumb.jpg … 5-thumb.jpg` (480×300 thumbnails).
+`1-800.jpg` is a lighter copy of the first screenshot that phones load first (via `srcset`); regenerate it if you replace `1.jpg`.
 To replace a screenshot, overwrite both files with the same name. Captions live in each thumbnail's `data-caption`.
 
 | Project | Link on the page |
 |---------|------------------|
 | DreamZone | https://dreamzonelc.uz (repository is private) |
 | Hisobchi AI | — (repository is private) |
-| DreamZone Mock | https://mock.77-216-159-161.sslip.io/ · https://github.com/abdulmatin-samadi/Mock |
+| DreamZone Mock | https://mock.77-216-159-161.sslip.io/ (repository is private) |
 | SQB Website | https://sqb-website.onrender.com (repository is private) |
 | Online Education | https://github.com/abdulmatin-samadi/Eduhub |
 
 Private repositories show a "Private repository" badge instead of a GitHub button, because visitors would get a 404.
-If you make a repository public, replace its `<span class="private-chip">…</span>` with a GitHub button like the Mock one.
+If you make a repository public, replace its `<span class="private-chip">…</span>` with a GitHub button like the EduHub one.
 
 ### Contact form
 
@@ -61,7 +62,7 @@ The form opens the visitor's email app with the message pre-filled (`mailto:`), 
 
 ### Profile photo
 
-The photo is `assets/profile.jpg` (square, 640×640). It appears in the hero, the About card and social previews (`og:image`). Replace the file to change it everywhere.
+The photo is `assets/profile.jpg` (square, 640×640), used for social previews (`og:image`). The hero and About card load the smaller copies `profile-480.jpg` and `profile-200.jpg`. To change the photo, replace all three files.
 
 ## Live site & deploy
 
@@ -72,6 +73,7 @@ The photo is `assets/profile.jpg` (square, 640×640). It appears in the hero, th
 
 Push to `main` and both update automatically within a minute or two. Both are free.
 The old Vercel address `abdulmatin-samadigithubio.vercel.app` redirects to the main one.
+`vercel.json` sets browser caching for `assets/` (7 days) and basic security headers on Vercel.
 
 ---
 

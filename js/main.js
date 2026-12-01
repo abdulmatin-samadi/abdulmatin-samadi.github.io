@@ -272,14 +272,22 @@
       rafId = requestAnimationFrame(frame);
     };
 
-    readColor();
-    resize();
-    frame();
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      readColor();
+      resize();
+      frame();
+    };
+    if (document.readyState === 'complete') setTimeout(start, 200);
+    else window.addEventListener('load', () => setTimeout(start, 200), { once: true });
 
     let resizeTimer;
     window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 200); }, { passive: true });
     document.addEventListener('themechange', readColor);
     document.addEventListener('visibilitychange', () => {
+      if (!started) return;
       cancelAnimationFrame(rafId);
       if (!document.hidden) rafId = requestAnimationFrame(frame);
     });
@@ -345,6 +353,8 @@
     const next = new Image();
     next.src = src;
     const done = () => {
+      img.removeAttribute('srcset');
+      img.removeAttribute('sizes');
       img.src = src;
       img.alt = alt;
       requestAnimationFrame(() => img.classList.remove('swap'));

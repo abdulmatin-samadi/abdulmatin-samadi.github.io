@@ -271,6 +271,15 @@ strong { color: var(--text); font-weight: 600; }
   to { opacity: 1; translate: 0 0; }
 }
 
+/* Hero: visible from the first paint (fast LCP) with a short slide-in; no fade, no waiting for JS */
+.js .hero .reveal:not(.in),
+.js .hero .reveal.in { opacity: 1; translate: none; animation: heroIn 0.8s var(--ease) var(--d, 0s) backwards; }
+
+@keyframes heroIn {
+  from { translate: 0 18px; }
+  to { translate: 0 0; }
+}
+
 /* ---------- Buttons ---------- */
 .btn {
   --h: 52px;
