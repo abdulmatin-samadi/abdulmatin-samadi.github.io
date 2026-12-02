@@ -119,34 +119,132 @@
     (next.decode ? next.decode() : Promise.resolve()).then(done, done);
   }
 
-  /* Project galleries */
+  /* Project galleries: screenshots slide sideways, with thumbnails and a full-screen viewer.
+     Autoplay runs only while the slider is on screen, and pauses on hover, keyboard focus,
+     the pause button, an open viewer or prefers-reduced-motion. */
   function initGalleries() {
     const dialog = $('#lightbox');
     const viewer = dialog && typeof dialog.showModal === 'function' ? createViewer(dialog) : null;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const INTERVAL = 4500;
 
     $$('.gallery').forEach((gallery) => {
-      const main = $('.gallery-main', gallery);
-      const mainImg = $('img', main);
-      const count = $('.gallery-count', gallery);
+      const slider = $('.slider', gallery);
+      const viewport = $('.slider-viewport', gallery);
+      const track = $('.slider-track', gallery);
+      const slides = $$('.slide', gallery);
+      const imgs = slides.map((s) => $('img', s));
       const thumbs = $$('.thumb', gallery);
+      const count = $('.gallery-count', gallery);
+      const playBtn = $('.slider-play', gallery);
+      const progress = $('.slider-progress', gallery);
       const items = thumbs.map((t) => ({ src: t.dataset.full, caption: t.dataset.caption }));
-      let current = 0;
+      const n = slides.length;
+      if (!slider || !track || !n) return;
 
-      const show = (i) => {
-        current = i;
-        thumbs.forEach((t, k) => {
-          t.classList.toggle('active', k === i);
-          t.setAttribute('aria-pressed', String(k === i));
-        });
-        swapImage(mainImg, items[i].src, items[i].caption);
-        if (count) count.textContent = `${i + 1} / ${items.length}`;
+      let current = 0;
+      let timer = null;
+      let paused = reduceMotion; // pause button, or the visitor prefers less motion
+      let hold = false;          // pointer over the slider, keyboard focus inside, or viewer open
+      let inView = false;
+
+      slider.style.setProperty('--interval', `${INTERVAL}ms`);
+
+      // slides 2-5 carry data-src/data-srcset; load the current and next one just before they are needed
+      const load = (i) => {
+        const img = imgs[(i + n) % n];
+        if (!img || !img.dataset.src) return;
+        img.srcset = img.dataset.srcset;
+        img.src = img.dataset.src;
+        delete img.dataset.src;
+        delete img.dataset.srcset;
       };
 
-      thumbs.forEach((t, i) => t.addEventListener('click', () => show(i)));
-      main.addEventListener('click', () => {
-        if (viewer) viewer.open(gallery.dataset.gallery, items, current, show);
-        else window.open(items[current].src, '_blank', 'noopener');
+      const restartProgress = () => {
+        if (!progress) return;
+        slider.classList.remove('playing');
+        void progress.offsetWidth; // restart the CSS animation
+        if (timer) slider.classList.add('playing');
+      };
+
+      const show = (i) => {
+        current = (i + n) % n;
+        load(current);
+        if (inView) load(current + 1);
+        track.style.transform = `translateX(${-100 * current}%)`;
+        slides.forEach((s, k) => s.setAttribute('aria-hidden', String(k !== current)));
+        thumbs.forEach((t, k) => {
+          t.classList.toggle('active', k === current);
+          t.setAttribute('aria-pressed', String(k === current));
+        });
+        if (count) count.textContent = `${current + 1} / ${n}`;
+        restartProgress();
+      };
+
+      const stop = () => { clearInterval(timer); timer = null; slider.classList.remove('playing'); };
+      const start = () => {
+        stop();
+        if (paused || hold || !inView || document.hidden) return;
+        timer = setInterval(() => show(current + 1), INTERVAL);
+        restartProgress();
+      };
+      const userGo = (i) => { show(i); start(); };
+
+      const setPaused = (value) => {
+        paused = value;
+        slider.classList.toggle('paused', value);
+        if (playBtn) playBtn.setAttribute('aria-label', value ? 'Play slideshow' : 'Pause slideshow');
+        start();
+      };
+
+      const openViewer = () => {
+        if (!viewer) { window.open(items[current].src, '_blank', 'noopener'); return; }
+        hold = true;
+        stop();
+        dialog.addEventListener('close', () => { hold = slider.matches(':hover'); start(); }, { once: true });
+        viewer.open(gallery.dataset.gallery, items, current, show);
+      };
+
+      $('.slider-prev', gallery).addEventListener('click', () => userGo(current - 1));
+      $('.slider-next', gallery).addEventListener('click', () => userGo(current + 1));
+      $('.slider-open', gallery).addEventListener('click', openViewer);
+      thumbs.forEach((t, i) => t.addEventListener('click', () => userGo(i)));
+      if (playBtn) playBtn.addEventListener('click', () => setPaused(!paused));
+
+      // swipe (touch or mouse drag) changes the slide; a plain click/tap opens the viewer
+      let startX = null;
+      let startY = null;
+      viewport.addEventListener('pointerdown', (e) => { startX = e.clientX; startY = e.clientY; });
+      viewport.addEventListener('pointercancel', () => { startX = null; });
+      viewport.addEventListener('pointerup', (e) => {
+        if (startX === null) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        startX = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) userGo(current + (dx < 0 ? 1 : -1));
+        else if (Math.abs(dx) < 8 && Math.abs(dy) < 8) openViewer();
       });
+
+      slider.addEventListener('mouseenter', () => { hold = true; stop(); });
+      slider.addEventListener('mouseleave', () => { hold = false; start(); });
+      gallery.addEventListener('focusin', (e) => {
+        if (e.target.matches(':focus-visible')) { hold = true; stop(); }
+      });
+      gallery.addEventListener('focusout', (e) => {
+        if (!gallery.contains(e.relatedTarget)) { hold = slider.matches(':hover'); start(); }
+      });
+      document.addEventListener('visibilitychange', start);
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          inView = entry.isIntersecting;
+          if (inView) load(current + 1);
+          start();
+        }, { threshold: 0.4 }).observe(slider);
+      }
+
+      if (paused) setPaused(true);
+      show(0);
     });
   }
 

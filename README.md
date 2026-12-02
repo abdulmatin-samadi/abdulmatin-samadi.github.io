@@ -40,7 +40,7 @@ Search `index.html` for these and check them:
 
 ### Projects & screenshots
 
-Each project in `#projects` has a gallery of 5 screenshots in `assets/projects/<name>/`:
+Each project in `#projects` has a slider of 5 screenshots (autoplay every 4.5 s while on screen; pauses on hover, keyboard focus, the pause button or reduced-motion settings) in `assets/projects/<name>/`:
 `1.jpg … 5.jpg` (1280×800, shown large / full-screen) and `1-thumb.jpg … 5-thumb.jpg` (480×300 thumbnails).
 `1-640.jpg` and `1-800.jpg` are lighter copies of the first screenshot that phones load (via `srcset`), and `N-s.jpg` (240×150) are the small images in the thumbnail strip. Regenerate them if you replace a screenshot.
 To replace a screenshot, overwrite both files with the same name. Captions live in each thumbnail's `data-caption`.
