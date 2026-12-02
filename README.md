@@ -27,6 +27,7 @@ robots.txt, sitemap.xml
 |------|-------|-----------------------|
 | Email | `abdulmatin.samadi888@gmail.com` | contact section, `data-email` on the form, footer |
 | Telegram | `t.me/Abdulmatin_Samadi` | hero, mobile menu, contact, footer, JSON-LD |
+| Instagram | `instagram.com/samadi_dev` (@Samadi_dev) | hero, contact, footer, JSON-LD |
 
 ## Customize before publishing
 
