@@ -16,7 +16,7 @@ python3 -m http.server 8000
 ```
 index.html        # all content + SEO meta + JSON-LD + SVG icon sprite
 css/style.css     # design tokens (dark/light), components, responsive rules
-js/main.js        # typing, particles, reveal, tilt, filters, timeline, form, theme
+js/main.js        # theme toggle, mobile menu, project galleries + full-screen viewer, contact form
 assets/favicon.svg
 robots.txt, sitemap.xml
 ```
@@ -35,7 +35,6 @@ Search `index.html` for these and check them:
 | What | Where |
 |------|-------|
 | LinkedIn `linkedin.com/in/abdulmatin-samadi` (guessed — not confirmed yet) | hero, mobile menu, footer, JSON-LD |
-| Skill percentages | `data-level` and `aria-valuenow` attributes in `#skills` |
 | Domain `abdulmatin-samadi-portfolio.vercel.app` | `<link rel="canonical">`, Open Graph, JSON-LD, `robots.txt`, `sitemap.xml` |
 
 ### Projects & screenshots
