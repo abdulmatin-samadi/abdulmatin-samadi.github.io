@@ -30,7 +30,7 @@
     const apply = (theme) => {
       root.setAttribute('data-theme', theme);
       btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-      if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#07080B' : '#FFFFFF');
+      if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0F172A' : '#FFFFFF');
     };
     apply(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
     btn.addEventListener('click', () => {
@@ -61,6 +61,24 @@
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     $$('main section[id]').forEach((section) => observer.observe(section));
+  }
+
+  /* Reveal sections as they scroll into view */
+  function initReveal() {
+    const items = $$('.reveal');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach((el) => el.classList.add('in'));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    items.forEach((el) => observer.observe(el));
   }
 
   /* Mobile menu */
@@ -250,6 +268,7 @@
 
   initTheme();
   initHeader();
+  initReveal();
   initMobileMenu();
   initGalleries();
   initContactForm();
